@@ -1,4 +1,4 @@
-name = "bot-terminal-gateway"
+name = "even-g2-grok-gateway"
 main = "src/worker.ts"
 compatibility_date = "2026-11-21"
 workers_dev = true

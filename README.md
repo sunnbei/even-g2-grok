@@ -30,7 +30,7 @@ The [app packaging workflow](.github/workflows/package-app.yml) runs on pushes t
 2. For a container host, build the [Dockerfile](Dockerfile) and expose port 3000 over HTTPS. Start the standalone Bun server with `pnpm gateway`, or mount the [Elysia plugin](packages/gateway/README.md) in an existing API. For Cloudflare Workers, run `pnpm dlx wrangler deploy --config packages/gateway/wrangler.toml`. That entry point uses the Elysia Cloudflare adapter.
 3. Check `https://YOUR-GATEWAY/ping` returns `pong`.
 4. Run `VITE_GATEWAY_BASE_URL=https://api.rayriffy.com/grokbot-gateway pnpm pack:live`, substituting your own base URL if needed. The app keeps the path prefix in its requests, and the manifest whitelists the URL's origin. The output is `artifacts/grok-bot.ehpk`.
-5. Create the EvenHub app for `com.rayriffy.grokbot` on first upload. Install it from **Me → Apps → Private builds** and launch it from the phone. Use a Beta build to launch from the glasses menu. Repack when the gateway base URL changes. [EvenHub app creation](https://hub.evenrealities.com/docs/cli/apps) · [Private testing](https://hub.evenrealities.com/docs/test/private-testing) · [Beta testing](https://hub.evenrealities.com/docs/test/beta-testing)
+5. Create the EvenHub app for `com.driveopt.grokbot` on first upload. Install it from **Me → Apps → Private builds** and launch it from the phone. Use a Beta build to launch from the glasses menu. Repack when the gateway base URL changes. [EvenHub app creation](https://hub.evenrealities.com/docs/cli/apps) · [Private testing](https://hub.evenrealities.com/docs/test/private-testing) · [Beta testing](https://hub.evenrealities.com/docs/test/beta-testing)
 
 For updates to the existing listing, increment `version` in [the app manifest](apps/glasses/app.json) before packing. EvenHub gives each uploaded version an immutable build. [EvenHub build uploads](https://hub.evenrealities.com/docs/cli/builds#evenhub-upload)
 
@@ -60,7 +60,7 @@ pnpm build
 pnpm pack:demo
 ```
 
-The demo EHPK at `artifacts/grok-bot-demo.ehpk` uses package ID `com.rayriffy.grokbot.demo` and two sample accounts. It can run without network or keys. Voice capture goes through the EvenHub mic API, with a fixed demo transcript.
+The demo EHPK at `artifacts/grok-bot-demo.ehpk` uses package ID `com.driveopt.grokbot.demo` and two sample accounts. It can run without network or keys. Voice capture goes through the EvenHub mic API, with a fixed demo transcript.
 
 For simulator QA, start `pnpm dev` and `pnpm simulate` to see first-run setup, or open `http://localhost:5173/tests/simulator.html` in the simulator to load both test accounts. The fixture uses disposable in-memory storage. The automated tests cover voice capture and WAV format, reply and preview rendering, account isolation, duplicate-send retry, and the client-to-gateway contract with mocked providers.
 
